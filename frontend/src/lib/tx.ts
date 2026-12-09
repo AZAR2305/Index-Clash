@@ -7,6 +7,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { contracts, indexDuelAbi, type Allocation } from "./contracts";
 import { decodeError } from "./format";
 import { chain } from "./wagmi";
+import { BUILDER_CODE_SUFFIX } from "./builderCode";
 
 export type TxStep = "idle" | "approving" | "sending" | "confirming" | "done" | "error";
 
@@ -34,7 +35,8 @@ export function useDuelAction() {
   const { writeContractAsync: rawWrite } = useWriteContract();
   // Every write names the account and chain explicitly, so the wallet can't sign as a different one.
   const writeContractAsync = useCallback(
-    (args: Parameters<typeof rawWrite>[0]) => rawWrite({ ...args, account: address, chainId: chain.id } as Parameters<typeof rawWrite>[0]),
+    (args: Parameters<typeof rawWrite>[0]) =>
+      rawWrite({ ...args, account: address, chainId: chain.id, dataSuffix: BUILDER_CODE_SUFFIX } as Parameters<typeof rawWrite>[0]),
     [rawWrite, address],
   );
 
